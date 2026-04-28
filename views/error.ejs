@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <% if (user) { %>
+        <div class="navbar">
+            <% if (user.role === 'buyer') { %>
+                <a href="/buyer-dashboard">Home</a>
+            <% } else { %>
+                <a href="/seller-dashboard">Home</a>
+            <% } %>
+            <a href="/messages">Messages</a>
+            <div class="navbar-right">
+                <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="container">
+        <h1>An Error Occurred</h1>
+        
+        <div class="error-message">
+            <p>We're sorry, but something went wrong.</p>
+            <p>Please try again later or contact support if the problem persists.</p>
+            <% if (typeof error !== 'undefined') { %>
+                <p>Error details: <%= error %></p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

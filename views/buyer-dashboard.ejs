@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buyer Dashboard</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .item-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 4px;
+            margin-bottom: 10px;
+        }
+        .no-image {
+            width: 100%;
+            height: 200px;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 4px;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        .profile-image {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+        .profile-placeholder {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 10px;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/buyer-dashboard">Home</a>
+        <a href="/messages">Messages</a>
+        <div class="navbar-right">
+            <% if (user.profileImage) { %>
+                <img src="<%= user.profileImage %>" alt="Profile" class="profile-image">
+            <% } else { %>
+                <div class="profile-placeholder">
+                    <span style="font-size: 18px;"><%= user.username.charAt(0).toUpperCase() %></span>
+                </div>
+            <% } %>
+            <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+            <a href="/edit-profile">Edit Profile</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Available Items in <%= user.campus %></h1>
+        
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+
+        <form action="/search" method="GET" class="search-form">
+            <input type="text" name="q" placeholder="Search by item name, description, or seller..." 
+                   value="<%= searchQuery || '' %>" class="search-input">
+            <button type="submit" class="search-button">Search</button>
+        </form>
+
+        <div class="items-grid">
+            <% if (items && items.length > 0) { %>
+                <% items.forEach(item => { %>
+                    <div class="item-card">
+                        <% if (item.images && item.images.length > 0) { %>
+                            <img src="<%= item.images[0] %>" alt="<%= item.title %>" class="item-thumbnail">
+                        <% } else { %>
+                            <div class="no-image">No Image</div>
+                        <% } %>
+                        <h3><%= item.title %></h3>
+                        <p><%= item.description.length > 100 ? item.description.substring(0, 100) + '...' : item.description %></p>
+                        <p class="item-price">$<%= item.price.toFixed(2) %></p>
+                        <p>Category: <%= item.category %></p>
+                        <p>Seller: <%= item.sellerUsername %></p>
+                        <a href="/item/<%= item._id %>" class="btn">View Details</a>
+                        <a href="/messages?item=<%= item._id %>&recipient=<%= item.seller %>" class="btn">Contact Seller</a>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p>No items found<% if (searchQuery) { %> matching "<%= searchQuery %>"<% } %>.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

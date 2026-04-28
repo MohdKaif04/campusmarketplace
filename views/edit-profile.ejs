@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Profile</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        .profile-image-container {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .profile-image {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 20px;
+        }
+        .profile-placeholder {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background-color: #f0f0f0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            font-size: 36px;
+            color: #666;
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        .success-message {
+            color: green;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <% if (user.role === 'buyer') { %>
+            <a href="/buyer-dashboard">Home</a>
+        <% } else { %>
+            <a href="/seller-dashboard">Home</a>
+        <% } %>
+        <a href="/messages">Messages</a>
+        <div class="navbar-right">
+            <% if (user.profileImage) { %>
+                <img src="<%= user.profileImage %>" alt="Profile" class="profile-image" style="width: 40px; height: 40px;">
+            <% } else { %>
+                <div class="profile-placeholder" style="width: 40px; height: 40px; font-size: 18px;">
+                    <%= user.username.charAt(0).toUpperCase() %>
+                </div>
+            <% } %>
+            <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Edit Your Profile</h1>
+        
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        
+        <% if (success) { %>
+            <div class="success-message"><%= success %></div>
+        <% } %>
+
+        <form action="/edit-profile" method="POST" enctype="multipart/form-data">
+            <div class="profile-image-container">
+                <% if (user.profileImage) { %>
+                    <img src="<%= user.profileImage %>" alt="Profile" class="profile-image">
+                <% } else { %>
+                    <div class="profile-placeholder">
+                        <%= user.username.charAt(0).toUpperCase() %>
+                    </div>
+                <% } %>
+                <input type="file" name="profileImage" accept="image/*">
+            </div>
+            
+            <div class="form-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" value="<%= user.username %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" value="<%= user.email %>" required>
+            </div>
+            
+            <div class="form-group">
+                <label for="campus">Campus</label>
+                <select id="campus" name="campus" required>
+                    <option value="Main Campus" <%= user.campus === 'Main Campus' ? 'selected' : '' %>>Main Campus</option>
+                    <option value="North Campus" <%= user.campus === 'North Campus' ? 'selected' : '' %>>North Campus</option>
+                    <option value="South Campus" <%= user.campus === 'South Campus' ? 'selected' : '' %>>South Campus</option>
+                    <option value="West Campus" <%= user.campus === 'West Campus' ? 'selected' : '' %>>West Campus</option>
+                </select>
+            </div>
+            
+            <button type="submit" class="btn">Update Profile</button>
+        </form>
+    </div>
+</body>
+</html>

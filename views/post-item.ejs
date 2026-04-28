@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post New Item</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <a href="/seller-dashboard">Home</a>
+        <a href="/post-item">Post Item</a>
+        <a href="/messages">Messages</a>
+        <div class="navbar-right">
+            <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Post New Item</h1>
+        
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+
+        <form action="/post-item" method="POST" enctype="multipart/form-data">
+            <div class="form-group">
+                <label for="title">Title</label>
+                <input type="text" id="title" name="title" required>
+            </div>
+            <div class="form-group">
+                <label for="description">Description</label>
+                <textarea id="description" name="description" rows="4" required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="price">Price (₹)</label>
+                <input type="number" id="price" name="price" step="0.01" min="0" required>
+            </div>
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" name="category" required>
+            </div>
+            <div class="form-group">
+                <label for="images">Upload Images (Max 5)</label>
+                <input type="file" id="images" name="images" multiple accept="image/*">
+                <small>You can upload up to 5 images</small>
+            </div>
+            <button type="submit">Post Item</button>
+        </form>
+    </div>
+</body>
+</html>

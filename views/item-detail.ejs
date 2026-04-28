@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= item.title %> - Campus Marketplace</title>
+    <link rel="stylesheet" href="/css/style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f9;
+            color: #333;
+            margin: 0;
+        }
+        .container {
+            max-width: 900px;
+            margin: 20px auto;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .navbar {
+            background-color: #4a69bd;
+            overflow: hidden;
+            width: 100%;
+        }
+        .navbar a {
+            float: left;
+            display: block;
+            color: white;
+            text-align: center;
+            padding: 14px 20px;
+            text-decoration: none;
+        }
+        .navbar a:hover {
+            background-color: #5d82d1;
+        }
+        .navbar-right {
+            float: right;
+        }
+        .item-detail h1 {
+            color: #333;
+            border-bottom: 2px solid #eee;
+            padding-bottom: 10px;
+        }
+        .item-price {
+            font-size: 2em;
+            font-weight: bold;
+            color: #4a69bd;
+            margin: 10px 0;
+        }
+        .item-detail p {
+            line-height: 1.6;
+            font-size: 1.1em;
+        }
+        .main-image {
+            width: 100%;
+            height: auto;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        .item-images {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+            overflow-x: auto;
+        }
+        .item-image {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 4px;
+            border: 2px solid #ddd;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        .item-image:hover {
+            transform: scale(1.05);
+            border-color: #4a69bd;
+        }
+        .item-description {
+            margin-top: 30px;
+        }
+        .btn-container {
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            font-size: 1em;
+            color: #fff;
+            background-color: #4a69bd;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            text-align: center;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .btn:hover {
+            background-color: #3b539a;
+        }
+        .btn-secondary {
+            background-color: #6c757d;
+        }
+        .btn-secondary:hover {
+            background-color: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="/buyer-dashboard">Home</a>
+        <a href="/messages">Messages</a>
+        <div class="navbar-right">
+            <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="item-detail">
+            <h1><%= item.title %></h1>
+            <p class="item-price">$<%= item.price.toFixed(2) %></p>
+            <p><strong>Category:</strong> <%= item.category %></p>
+            <p><strong>Seller:</strong> <%= item.sellerUsername %></p>
+            <p><strong>Posted:</strong> <%= new Date(item.createdAt).toLocaleDateString() %></p>
+            
+            <% if (item.images && item.images.length > 0) { %>
+                <img src="<%= item.images[0] %>" alt="<%= item.title %>" class="main-image" id="mainImage">
+                
+                <% if (item.images.length > 1) { %>
+                    <div class="item-images">
+                        <% for (let i = 0; i < item.images.length; i++) { %>
+                            <img src="<%= item.images[i] %>" alt="<%= item.title %> - Image <%= i+1 %>" class="item-image" onclick="document.getElementById('mainImage').src='<%= item.images[i] %>'">
+                        <% } %>
+                    </div>
+                <% } %>
+            <% } %>
+            
+            <div class="item-description">
+                <h3>Description</h3>
+                <p><%= item.description %></p>
+            </div>
+            
+            <div class="btn-container">
+                 <!-- Only show 'Contact Seller' if the logged-in user is not the seller -->
+                <% if (user._id.toString() !== item.seller.toString()) { %>
+                    <a href="/messages?item=<%= item._id %>&recipient=<%= item.seller %>" class="btn">Contact Seller</a>
+                <% } %>
+                <a href="/buyer-dashboard" class="btn btn-secondary">Back to Dashboard</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

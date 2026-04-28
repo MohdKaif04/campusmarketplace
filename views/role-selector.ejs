@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Marketplace - Select Role</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="auth-container">
+        <h1>Welcome to Campus Marketplace</h1>
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+        
+        <div class="role-buttons">
+            <h2>I am a:</h2>
+            <a href="/buyer-login" class="btn">Buyer</a>
+            <a href="/seller-login" class="btn">Seller</a>
+        </div>
+        
+        <p>New user? <a href="/select-role-signup">Sign up instead</a></p>
+    </div>
+</body>
+</html>

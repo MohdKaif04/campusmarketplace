@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <div class="navbar">
+        <% if (user.role === 'buyer') { %>
+            <a href="/buyer-dashboard">Home</a>
+        <% } else { %>
+            <a href="/seller-dashboard">Home</a>
+        <% } %>
+        <a href="/messages">Messages</a>
+        <div class="navbar-right">
+            <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+            <a href="/logout">Logout</a>
+        </div>
+    </div>
+
+    <div class="container">
+        <h1>Your Messages</h1>
+        
+        <% if (error) { %>
+            <div class="error-message"><%= error %></div>
+        <% } %>
+
+        <% if (item && recipient) { %>
+            <div class="new-message">
+                <h2>New Message About: <%= item.title %></h2>
+                <form action="/send-message" method="POST">
+                    <input type="hidden" name="recipient" value="<%= recipient %>">
+                    <input type="hidden" name="itemId" value="<%= item._id %>">
+                    <div class="form-group">
+                        <textarea name="content" rows="4" required placeholder="Type your message here..."></textarea>
+                    </div>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        <% } %>
+
+        <div class="message-list">
+            <% if (messages && messages.length > 0) { %>
+                <% messages.forEach(message => { %>
+                    <div class="message-card <%= message.read ? '' : 'unread' %>">
+                        <div class="message-meta">
+                            <% if (message.sender.toString() === user._id.toString()) { %>
+                                To: <%= message.recipientUsername %> | 
+                            <% } else { %>
+                                From: <%= message.senderUsername %> | 
+                            <% } %>
+                            About: <a href="/item/<%= message.item._id %>"><%= message.item.title %></a> | 
+                            <%= message.createdAt.toLocaleString() %>
+                        </div>
+                        <p><%= message.content %></p>
+                        
+                        <% if (message.sender.toString() !== user._id.toString()) { %>
+                            <a href="/messages?item=<%= message.item._id %>&recipient=<%= message.sender %>" class="btn reply-btn">Reply</a>
+                        <% } %>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p>No messages yet.</p>
+            <% } %>
+        </div>
+    </div>
+</body>
+</html>

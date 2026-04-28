@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Page Not Found</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <% if (user) { %>
+        <div class="navbar">
+            <% if (user.role === 'buyer') { %>
+                <a href="/buyer-dashboard">Home</a>
+            <% } else { %>
+                <a href="/seller-dashboard">Home</a>
+            <% } %>
+            <a href="/messages">Messages</a>
+            <div class="navbar-right">
+                <span style="color: white; padding: 14px 16px; display: inline-block;">Welcome, <%= user.username %></span>
+                <a href="/logout">Logout</a>
+            </div>
+        </div>
+    <% } %>
+
+    <div class="container">
+        <h1>404 - Page Not Found</h1>
+        
+        <div class="error-message">
+            <p>The page you're looking for doesn't exist.</p>
+            <p><a href="/">Return to home page</a></p>
+        </div>
+    </div>
+</body>
+</html>
